@@ -56,7 +56,7 @@ You need devkitA64 and these devkitPro packages:
 
 
 For the Switch 2 (`ff3_3d_nx2.nro`), build with `make SWITCH2=1`. It needs the ounce-devkit's libounce
-and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.3.1-switch2-horizon-sdk`) in
 `portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ### Credits
