@@ -27,7 +27,7 @@
 typedef struct {
   uint8_t *rgba;
   double pts;
-} VideoFrame;
+} MovieFrame;
 
 static struct {
   volatile int active;
@@ -50,7 +50,7 @@ static struct {
   int width;
   int height;
 
-  VideoFrame frames[NUM_VFRAMES];
+  MovieFrame frames[NUM_VFRAMES];
   int frame_read;
   int frame_write;
   int frame_count;
@@ -132,7 +132,7 @@ static void push_video_frame(const AVFrame *frm) {
     return;
   }
 
-  VideoFrame *slot = &mp.frames[mp.frame_write];
+  MovieFrame *slot = &mp.frames[mp.frame_write];
   uint8_t *dst[4] = { slot->rgba, NULL, NULL, NULL };
   int dst_stride[4] = { mp.width * 4, 0, 0, 0 };
   sws_scale(mp.sws, (const uint8_t * const *)frm->data, frm->linesize,
@@ -408,7 +408,7 @@ static int gl_ready(void) {
   return glmovie.ready;
 }
 
-static void upload_frame(const VideoFrame *f) {
+static void upload_frame(const MovieFrame *f) {
   glBindTexture(GL_TEXTURE_2D, glmovie.tex);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);

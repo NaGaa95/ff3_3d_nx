@@ -7,7 +7,8 @@
 #ifndef __CONFIG_H__
 #define __CONFIG_H__
 
-#define MEMORY_MB 512
+// the .so load zone; the rest of the heap is the newlib heap (see __libnx_initheap)
+#define SO_ZONE_MB 64
 
 #define SO_NAME "libff3.so"
 #define OBB_NAME "main.obb"

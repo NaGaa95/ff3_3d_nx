@@ -23,6 +23,10 @@ This will not work in applet/album mode. Use a game override or a forwarder.
 
 Saves, config and logs are stored in `/switch/ff3_3d/`.
 
+**Nintendo Switch 2:** use `ff3_3d_nx2.nro` instead of `ff3_3d_nx.nro`, in the same folder with the
+same files, and start it from kaiHEN's Homebrew Menu (hold R while launching a game).
+It runs at 1080p in handheld mode and at the TV's resolution, up to 2160p, when docked.
+
 ### Controls
 
 A confirms and B cancels. X opens the menu and Y interacts with temporary party
@@ -50,6 +54,10 @@ You need devkitA64 and these devkitPro packages:
 * `switch-ffmpeg`
 * `switch-dav1d`
 
+
+For the Switch 2 (`ff3_3d_nx2.nro`), build with `make SWITCH2=1`. It needs the ounce-devkit's libounce
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+`portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ### Credits
 
